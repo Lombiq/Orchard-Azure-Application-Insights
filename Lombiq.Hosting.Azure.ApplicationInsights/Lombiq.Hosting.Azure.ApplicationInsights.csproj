@@ -25,10 +25,16 @@
     </PackageReference>
     <!-- Overriding the vulnerable transitive version coming from Microsoft.ApplicationInsights.AspNetCore. -->
     <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" NoWarn="NU1510" />
+    <!-- Published Lombiq dependencies require at least MySqlConnector 2.6.2. -->
     <PackageReference Include="MySqlConnector" Version="2.6.2" NoWarn="NU1510" />
     <PackageReference Include="OrchardCore.Media.Azure" Version="$(OrchardCoreVersion)" />
     <PackageReference Include="OrchardCore.ContentManagement" Version="$(OrchardCoreVersion)" />
     <PackageReference Include="OrchardCore.ContentTypes.Abstractions" Version="$(OrchardCoreVersion)" />
+  </ItemGroup>
+
+  <!-- Security Updates for Orchard Core - make sure to check if these are still necessary -->
+  <ItemGroup Condition="'$(NuGetBuild)' == 'true' and '$(ManagePackageVersionsCentrally)' != 'true'">
+    <PackageReference Include="HtmlSanitizer" Version="9.2.1039" NoWarn="NU1510" />
   </ItemGroup>
 
   <Import Condition="'$(NuGetBuild)' != 'true'" Project="../../../Utilities/Lombiq.MSBuild.Targets/Lombiq.MSBuild.OrchardCore.Module.Sdk/Sdk/Import.targets" />
