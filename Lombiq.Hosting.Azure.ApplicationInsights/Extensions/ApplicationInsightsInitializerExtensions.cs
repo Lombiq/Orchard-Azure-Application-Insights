@@ -29,7 +29,7 @@ public static class ApplicationInsightsInitializerExtensions
     public static OrchardCoreBuilder ConfigureAzureHostingDefaultsWithApplicationInsightsTelemetry(
         this OrchardCoreBuilder builder,
         WebApplicationBuilder webApplicationBuilder,
-        AzureHostingConfiguration hostingConfiguration = null)
+        AzureHostingConfiguration? hostingConfiguration = null)
     {
         builder.ConfigureAzureHostingDefaults(webApplicationBuilder, hostingConfiguration);
 
