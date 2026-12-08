@@ -45,8 +45,8 @@ public sealed class TrackingScriptInjectingFilter : IAsyncResultFilter
         }
         else
         {
-            var trackingConsentFeature = _hca.HttpContext.Features.Get<ITrackingConsentFeature>();
-            var areCookiesAllowed = trackingConsentFeature is null || trackingConsentFeature.CanTrack;
+            var trackingConsentFeature = _hca.HttpContext?.Features.Get<ITrackingConsentFeature>();
+            var areCookiesAllowed = trackingConsentFeature is not { CanTrack: false };
             _resourceManager.RegisterHeadScript(_trackingScriptFactory.CreateJavaScriptTrackingScript(enableCookies: areCookiesAllowed));
         }
 

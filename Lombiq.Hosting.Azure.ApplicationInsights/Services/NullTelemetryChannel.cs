@@ -9,7 +9,7 @@ namespace Lombiq.Hosting.Azure.ApplicationInsights.Services;
 internal sealed class NullTelemetryChannel : ITelemetryChannel
 {
     public bool? DeveloperMode { get; set; }
-    public string EndpointAddress { get; set; }
+    public string? EndpointAddress { get; set; }
 
     public void Dispose() { }
     public void Flush() { }
