@@ -13,7 +13,7 @@ public class AzureBlobTelemetryFilter : ITelemetryProcessor
 {
     private readonly ITelemetryProcessor _next;
     private readonly IServiceProvider _serviceProvider;
-    private string _parentId;
+    private string? _parentId;
 
     public AzureBlobTelemetryFilter(ITelemetryProcessor next, IServiceProvider serviceProvider)
     {

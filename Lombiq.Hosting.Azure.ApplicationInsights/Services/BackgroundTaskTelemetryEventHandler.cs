@@ -12,8 +12,8 @@ internal sealed class BackgroundTaskTelemetryEventHandler : IBackgroundTaskEvent
 {
     private readonly TelemetryClient _telemetryClient;
 
-    private IOperationHolder<DependencyTelemetry> _operation;
-    private Activity _activity;
+    private IOperationHolder<DependencyTelemetry>? _operation;
+    private Activity? _activity;
 
     public BackgroundTaskTelemetryEventHandler(TelemetryClient telemetryClient) => _telemetryClient = telemetryClient;
 

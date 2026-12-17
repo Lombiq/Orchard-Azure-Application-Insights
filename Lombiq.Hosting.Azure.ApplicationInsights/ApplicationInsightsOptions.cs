@@ -72,10 +72,10 @@ public class ApplicationInsightsOptions
     /// Gets or sets the ServicePrincipalCredentials of the Microsoft Entra application used to secure the control
     /// channel.
     /// </summary>
-    public ServicePrincipalCredentials ServicePrincipalCredentials { get; set; }
+    public ServicePrincipalCredentials? ServicePrincipalCredentials { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to work in kind of a debug mode completely offline. Telemetry will still
+    /// Gets or sets a value indicating whether to work in a completely offline mode for debugging. Telemetry will still
     /// show up in the Debug window.
     /// </summary>
     public bool EnableOfflineOperation { get; set; }
@@ -90,7 +90,7 @@ public class ApplicationInsightsOptions
     /// </example>
     public string RequestIgnoreFailureRegexPattern
     {
-        get => RequestIgnoreFailureRegex?.ToString();
+        get => RequestIgnoreFailureRegex?.ToString() ?? string.Empty;
         set => RequestIgnoreFailureRegex = new Regex(value, RegexOptions.Compiled, TimeSpan.FromSeconds(1));
     }
 
@@ -99,7 +99,7 @@ public class ApplicationInsightsOptions
     /// <see cref="RequestTelemetry.Url"/>. This is useful if you have a lot of 404s or other errors that you don't want
     /// to see as failures in Application Insights. This will be used for <see cref="RequestTelemetry"/> types.
     /// </summary>
-    public Regex RequestIgnoreFailureRegex { get; set; }
+    public Regex? RequestIgnoreFailureRegex { get; set; }
 
     /// <summary>
     /// Gets or sets <see cref="DependencyIgnoreFailureRegex"/> by compiling the given string into a regular expression.
@@ -110,7 +110,7 @@ public class ApplicationInsightsOptions
     /// </example>
     public string DependencyIgnoreFailureRegexPattern
     {
-        get => DependencyIgnoreFailureRegex?.ToString();
+        get => DependencyIgnoreFailureRegex?.ToString() ?? string.Empty;
         set => DependencyIgnoreFailureRegex = new Regex(value, RegexOptions.Compiled, TimeSpan.FromSeconds(1));
     }
 
@@ -119,7 +119,7 @@ public class ApplicationInsightsOptions
     /// <see cref="DependencyTelemetry.Data"/>. This is useful if you have a lot of 404s or other errors that you don't
     /// want to see as failures in Application Insights. This will be used for <see cref="DependencyTelemetry"/> types.
     /// </summary>
-    public Regex DependencyIgnoreFailureRegex { get; set; }
+    public Regex? DependencyIgnoreFailureRegex { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether profiling with Application Insights Profiler for ASP.NET Core is

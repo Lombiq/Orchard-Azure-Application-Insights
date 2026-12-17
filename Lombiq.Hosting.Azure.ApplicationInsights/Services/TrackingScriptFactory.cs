@@ -39,7 +39,7 @@ public class TrackingScriptFactory : ITrackingScriptFactory
             $@"<script>
                 {script}
                 appInsights.queue.push(function () {{
-                    appInsights.context.telemetryTrace.traceID = '{System.Diagnostics.Activity.Current.RootId}';
+                    appInsights.context.telemetryTrace.traceID = '{System.Diagnostics.Activity.Current?.RootId}';
                 }});
                 {string.Join('\n', _trackingScriptFactoryAdditions.Select(addition => addition.AddToJavaScriptTracking()))}
             </script>");

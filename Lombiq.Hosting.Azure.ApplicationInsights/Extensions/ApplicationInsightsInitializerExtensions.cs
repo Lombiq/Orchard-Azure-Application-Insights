@@ -9,7 +9,6 @@ using Microsoft.ApplicationInsights.DependencyCollector;
 using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using System.Linq;
@@ -29,7 +28,7 @@ public static class ApplicationInsightsInitializerExtensions
     public static OrchardCoreBuilder ConfigureAzureHostingDefaultsWithApplicationInsightsTelemetry(
         this OrchardCoreBuilder builder,
         WebApplicationBuilder webApplicationBuilder,
-        AzureHostingConfiguration hostingConfiguration = null)
+        AzureHostingConfiguration? hostingConfiguration = null)
     {
         builder.ConfigureAzureHostingDefaults(webApplicationBuilder, hostingConfiguration);
 
@@ -84,7 +83,8 @@ public static class ApplicationInsightsInitializerExtensions
 
         services.Configure<TelemetryConfiguration>(config =>
         {
-            if (applicationInsightsOptions.EntraAuthenticationType == EntraAuthenticationType.ServicePrincipal)
+            if (applicationInsightsOptions.EntraAuthenticationType == EntraAuthenticationType.ServicePrincipal &&
+                applicationInsightsOptions.ServicePrincipalCredentials != null)
             {
                 var credential = new ClientSecretCredential(
                     applicationInsightsOptions.ServicePrincipalCredentials.TenantId,
