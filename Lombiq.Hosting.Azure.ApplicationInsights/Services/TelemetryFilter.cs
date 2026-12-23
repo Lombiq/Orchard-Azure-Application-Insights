@@ -34,7 +34,7 @@ public partial class TelemetryFilter : ITelemetryProcessor
         _next.Process(item);
     }
 
-    private DependencyTelemetry GetDependencyTelemetryFailureToIgnore(ITelemetry item)
+    private DependencyTelemetry? GetDependencyTelemetryFailureToIgnore(ITelemetry item)
     {
         var dependency = item as DependencyTelemetry;
         if (dependency is not { Success: false }) return null;

@@ -31,7 +31,7 @@ internal sealed class UserContextPopulatingTelemetryInitializer : ITelemetryInit
             requestTelemetry.TryAddProperty("UserId", userId);
         }
 
-        if (options.EnableUserNameCollection && !string.IsNullOrEmpty(user?.Identity?.Name))
+        if (options.EnableUserNameCollection && !string.IsNullOrEmpty(user.Identity?.Name))
         {
             requestTelemetry.TryAddProperty("UserName", user.Identity.Name);
         }

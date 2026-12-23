@@ -5,7 +5,7 @@ namespace System;
 
 internal static class ServiceProviderExtensions
 {
-    public static HttpContext GetHttpContextSafely(this IServiceProvider serviceProvider)
+    public static HttpContext? GetHttpContextSafely(this IServiceProvider serviceProvider)
     {
         try
         {
